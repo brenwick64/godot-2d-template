@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2kt42ty3ebme"]
+
+[ext_resource type="PackedScene" uid="uid://dd50nr38qwta2" path="res://scenes/maps/game_tile_map.tscn" id="1_un21a"]
+[ext_resource type="Script" uid="uid://cx1kki6yhp82g" path="res://game_camera.gd" id="2_pmtkh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmtkh"]
+
+[node name="GeneralTesting" type="Node2D" unique_id=952566905]
+
+[node name="GameTileMap" parent="." unique_id=1442313290 instance=ExtResource("1_un21a")]
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1861131141]
+script = ExtResource("2_pmtkh")
+
+[node name="CameraPivot" type="Node2D" parent="GameCamera" unique_id=1272226667]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameCamera/CameraPivot" unique_id=2000400455]
+shape = SubResource("CircleShape2D_pmtkh")

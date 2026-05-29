@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://b0ab8fs3afmu7"]
+
+[ext_resource type="Script" uid="uid://xfsix6kfiu2d" path="res://scenes/player/player.gd" id="1_sweqy"]
+[ext_resource type="PackedScene" uid="uid://df3hcl4yuebec" path="res://scenes/composition/input_component/input_component.tscn" id="2_2hs0m"]
+[ext_resource type="PackedScene" uid="uid://d3c35gl4vf5d0" path="res://scenes/composition/movement_component/movement_component.tscn" id="3_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://e4wknnqy5wlh" path="res://scenes/composition/animation_component/animation_component.tscn" id="4_dw050"]
+[ext_resource type="Texture2D" uid="uid://c627buke5il8x" path="res://assets/sprites/player/player.png" id="5_b26j0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opdms"]
+atlas = ExtResource("5_b26j0")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fsnba"]
+radius = 4.0
+
+[sub_resource type="Animation" id="Animation_s3pvk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_teu2c"]
+resource_name = "idle_down"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_4gr02"]
+resource_name = "idle_left"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
+[sub_resource type="Animation" id="Animation_7qdf0"]
+resource_name = "idle_right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="Animation" id="Animation_6wree"]
+resource_name = "idle_up"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [13]
+}
+
+[sub_resource type="Animation" id="Animation_2nnd2"]
+resource_name = "idle_down"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_phntu"]
+resource_name = "walk_left"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_fa4qm"]
+resource_name = "walk_right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_aj5i8"]
+resource_name = "walk_up"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xdbdq"]
+_data = {
+&"RESET": SubResource("Animation_s3pvk"),
+&"idle_down": SubResource("Animation_teu2c"),
+&"idle_left": SubResource("Animation_4gr02"),
+&"idle_right": SubResource("Animation_7qdf0"),
+&"idle_up": SubResource("Animation_6wree"),
+&"move_down": SubResource("Animation_2nnd2"),
+&"move_left": SubResource("Animation_phntu"),
+&"move_right": SubResource("Animation_fa4qm"),
+&"move_up": SubResource("Animation_aj5i8")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1463646015 groups=["player"]]
+motion_mode = 1
+script = ExtResource("1_sweqy")
+
+[node name="InputComponent" parent="." unique_id=836303280 instance=ExtResource("2_2hs0m")]
+
+[node name="MovementComponent" parent="." unique_id=968025378 node_paths=PackedStringArray("moveable") instance=ExtResource("3_1jxqw")]
+moveable = NodePath("..")
+
+[node name="AnimationComponent" parent="." unique_id=1422901011 node_paths=PackedStringArray("animation_player") instance=ExtResource("4_dw050")]
+animation_player = NodePath("../MovementAnimations")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2111242115]
+position = Vector2(-2, -2)
+texture = SubResource("AtlasTexture_opdms")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495780857]
+position = Vector2(-2, 6)
+shape = SubResource("CircleShape2D_fsnba")
+
+[node name="MovementAnimations" type="AnimationPlayer" parent="." unique_id=1114285326]
+libraries/ = SubResource("AnimationLibrary_xdbdq")
+autoplay = &"idle_down"

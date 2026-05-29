@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dgs3emi311udm"]
+
+[ext_resource type="Shader" uid="uid://3b84tusnqe1u" path="res://scenes/cameras/game_viewport_container/game_viewport_container.gdshader" id="1_nv46e"]
+[ext_resource type="Script" uid="uid://cuwvushbahk73" path="res://scenes/cameras/game_viewport_container/game_viewport_container.gd" id="2_k10jk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_nv46e")
+shader_parameter/camera_offset = Vector2(0, 0)
+
+[node name="GameViewportContainer" type="SubViewportContainer" unique_id=683429252]
+material = SubResource("ShaderMaterial_h2yge")
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 641.0
+offset_bottom = 361.0
+script = ExtResource("2_k10jk")

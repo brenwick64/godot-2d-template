@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d2kt42ty3ebme"]
+
+[ext_resource type="PackedScene" uid="uid://dd50nr38qwta2" path="res://scenes/maps/game_tile_map.tscn" id="1_un21a"]
+[ext_resource type="PackedScene" uid="uid://b0ab8fs3afmu7" path="res://scenes/player/player.tscn" id="2_mh2fk"]
+
+[node name="TestGameWorld" type="Node2D" unique_id=952566905]
+
+[node name="GameTileMap" parent="." unique_id=1442313290 instance=ExtResource("1_un21a")]
+
+[node name="Player" parent="." unique_id=1463646015 instance=ExtResource("2_mh2fk")]
+position = Vector2(300, 161)

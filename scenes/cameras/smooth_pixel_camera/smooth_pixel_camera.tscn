@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyf5ja20i2ath"]
+
+[ext_resource type="Script" uid="uid://cx1kki6yhp82g" path="res://scenes/cameras/smooth_pixel_camera/smooth_pixel_camera.gd" id="1_uayo6"]
+
+[node name="SmoothPixelCamera" type="Camera2D" unique_id=759970384]
+script = ExtResource("1_uayo6")

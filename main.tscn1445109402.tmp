@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cnmnw2njafngq"]
+
+[ext_resource type="Shader" uid="uid://3b84tusnqe1u" path="res://sub_viewport_container.gdshader" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d2kt42ty3ebme" path="res://scenes/test_scenes/general_testing.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cuwvushbahk73" path="res://main_sub_viewport_container.gd" id="2_h2yge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_0xm2m")
+shader_parameter/camera_offset = Vector2(0, 0)
+
+[node name="Main" type="Node2D" unique_id=1065943397]
+
+[node name="MainSubViewportContainer" type="SubViewportContainer" parent="." unique_id=2061983753]
+material = SubResource("ShaderMaterial_h2yge")
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_h2yge")
+
+[node name="SubViewport" type="SubViewport" parent="MainSubViewportContainer" unique_id=1346416429]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="GeneralTesting" parent="MainSubViewportContainer/SubViewport" unique_id=952566905 instance=ExtResource("1_ig7tw")]
